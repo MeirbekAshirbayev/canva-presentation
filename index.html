@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canva презентациясы</title>
+    <style>
+        /* --- ЖАҢАРТЫЛҒАН CSS --- */
+        html,
+        body {
+            height: 100%;
+            /* Толық биіктікті алу үшін */
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            overflow: hidden;
+            /* Жылжу жолақтарын болдырмау */
+        }
+
+        .canva-container {
+            position: relative;
+            /* Абсолютті орналасқан элементтер (қызыл шаршы) үшін негіз болады */
+            width: 100vw;
+            /* Экранның толық ені */
+            height: 100vh;
+            /* Экранның толық биіктігі */
+            /* Бұрынғы қасиеттер (padding-top, box-shadow, margin, border-radius) 
+               толық экранды режим үшін алынып тасталды.
+             */
+        }
+
+        /* --- CSS СОҢЫ --- */
+
+        .canva-container iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border: none;
+        }
+
+        /* --- СІЗ СҰРАҒАН ЖАҢА CSS БЛОГЫ (ӨЗГЕРТІЛДІ) --- */
+        .red-square {
+            position: absolute;
+            /* .canva-container-ге қатысты орналасады */
+            bottom: 0;
+            /* Төменгі шетіне */
+            right: 0;
+            /* Оң жақ шетіне */
+            /* transform: translateY(-50%); алынып тасталды */
+            width: 115px;
+            /* Шаршы ені */
+            height: 60px;
+            /* Шаршы биіктігі */
+            background-color: #181616;
+            /* Қызыл түс */
+            z-index: 30;
+            /* Iframe (z-index жоқ) және footer (z-index: 20) үстінде көрінуі үшін */
+        }
+
+        /* --- ЖАҢА CSS БЛОГЫНЫҢ СОҢЫ --- */
+
+        /* --- ЖАҢАРТЫЛҒАН FOOTER CSS --- */
+        .footer-info {
+            position: absolute;
+            /* Экранның төменгі жағына бекіту */
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            /* Толық ен */
+            padding: 10px;
+            color: #333;
+            font-size: 14px;
+            background-color: rgba(240, 240, 240, 0.85);
+            /* Ақпарат көрінуі үшін жартылай мөлдір фон */
+            z-index: 20;
+            /* Басқа элементтердің үстінде (бірақ қызыл шаршының астында) */
+            box-sizing: border-box;
+            /* Padding ендікті есептеуге қосылады */
+        }
+
+        /* --- CSS СОҢЫ --- */
+
+        .footer-info a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .footer-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="canva-container">
+
+        <iframe loading="lazy" id="canvaFrame" allowfullscreen="allowfullscreen" allow="fullscreen">
+        </iframe>
+
+        <div class="red-square"></div>
+
+    </div>
+
+    <script>
+        // 1. Сіздің Canva URL мекенжайыңыз Base64 форматында кодталды
+        var encodedUrl = "aHR0cHM6Ly93d3cuY2FudmEuY29tL2Rlc2lnbi9EQUd6LTJzY3dnby80WlZQWUpkd2dWanhSZklKXzlfY3R3L3ZpZXc/ZW1iZWQ=";
+
+        // 2. Бет толық жүктелгенде...
+        window.onload = function () {
+            // 3. Iframe элементін ID арқылы табамыз
+            var frame = document.getElementById("canvaFrame");
+
+            // 4. URL-ді декодтап (atob), оны 'src' атрибутына орнатамыз
+            if (frame) {
+                frame.src = atob(encodedUrl);
+            }
+        };
+    </script>
+
+</body>
+
+</html>
